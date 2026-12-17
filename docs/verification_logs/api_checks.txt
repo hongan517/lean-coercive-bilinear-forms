@@ -1,0 +1,54 @@
+ContinuousLinearMap.{u_1, u_2, u_3, u_4} {R : Type u_1} {S : Type u_2} [Semiring R] [Semiring S] (σ : R →+* S)
+  (M : Type u_3) [TopologicalSpace M] [AddCommMonoid M] (M₂ : Type u_4) [TopologicalSpace M₂] [AddCommMonoid M₂]
+  [Module R M] [Module S M₂] : Type (max u_3 u_4)
+ContinuousLinearMap.mul.{u_1, u_3} (𝕜 : Type u_1) [NontriviallyNormedField 𝕜] (R : Type u_3) [NonUnitalSeminormedRing R]
+  [NormedSpace 𝕜 R] [IsScalarTower 𝕜 R R] [SMulCommClass 𝕜 R R] : R →L[𝕜] R →L[𝕜] R
+ContinuousLinearMap.mul_apply'.{u_1, u_3} (𝕜 : Type u_1) [NontriviallyNormedField 𝕜] (R : Type u_3)
+  [NonUnitalSeminormedRing R] [NormedSpace 𝕜 R] [IsScalarTower 𝕜 R R] [SMulCommClass 𝕜 R R] (x y : R) :
+  ((ContinuousLinearMap.mul 𝕜 R) x) y = x * y
+ContinuousLinearMap.le_opNorm.{u_1, u_2, u_4, u_5} {𝕜 : Type u_1} {𝕜₂ : Type u_2} {E : Type u_4} {F : Type u_5}
+  [SeminormedAddCommGroup E] [SeminormedAddCommGroup F] [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜₂]
+  [NormedSpace 𝕜 E] [NormedSpace 𝕜₂ F] {σ₁₂ : 𝕜 →+* 𝕜₂} [RingHomIsometric σ₁₂] (f : E →SL[σ₁₂] F) (x : E) :
+  ‖f x‖ ≤ ‖f‖ * ‖x‖
+ContinuousLinearMap.opNorm_le_bound.{u_1, u_2, u_4, u_5} {𝕜 : Type u_1} {𝕜₂ : Type u_2} {E : Type u_4} {F : Type u_5}
+  [SeminormedAddCommGroup E] [SeminormedAddCommGroup F] [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜₂]
+  [NormedSpace 𝕜 E] [NormedSpace 𝕜₂ F] {σ₁₂ : 𝕜 →+* 𝕜₂} (f : E →SL[σ₁₂] F) {M : ℝ} (hMp : 0 ≤ M)
+  (hM : ∀ (x : E), ‖f x‖ ≤ M * ‖x‖) : ‖f‖ ≤ M
+ContinuousLinearMap.opNorm_nonneg.{u_1, u_2, u_4, u_5} {𝕜 : Type u_1} {𝕜₂ : Type u_2} {E : Type u_4} {F : Type u_5}
+  [SeminormedAddCommGroup E] [SeminormedAddCommGroup F] [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜₂]
+  [NormedSpace 𝕜 E] [NormedSpace 𝕜₂ F] {σ₁₂ : 𝕜 →+* 𝕜₂} (f : E →SL[σ₁₂] F) : 0 ≤ ‖f‖
+ContinuousLinearMap.le_opNorm₂.{u_1, u_2, u_3, u_4, u_6, u_8} {𝕜 : Type u_1} {𝕜₂ : Type u_2} {𝕜₃ : Type u_3}
+  {E : Type u_4} {F : Type u_6} {G : Type u_8} [SeminormedAddCommGroup E] [SeminormedAddCommGroup F]
+  [SeminormedAddCommGroup G] [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜₂] [NontriviallyNormedField 𝕜₃]
+  [NormedSpace 𝕜 E] [NormedSpace 𝕜₂ F] [NormedSpace 𝕜₃ G] {σ₂₃ : 𝕜₂ →+* 𝕜₃} {σ₁₃ : 𝕜 →+* 𝕜₃} [RingHomIsometric σ₂₃]
+  [RingHomIsometric σ₁₃] (f : E →SL[σ₁₃] F →SL[σ₂₃] G) (x : E) (y : F) : ‖(f x) y‖ ≤ ‖f‖ * ‖x‖ * ‖y‖
+IsCoercive.{u_5} {E : Type u_5} [SeminormedAddCommGroup E] [NormedSpace ℝ E] (B : E →L[ℝ] E →L[ℝ] ℝ) : Prop
+CoerciveForms.IsCoercive.to_mathlib.{u_1} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  {B : CoerciveForms.ContinuousBilinearForm V} {α : ℝ} (hB : CoerciveForms.IsCoercive B α) : IsCoercive B
+CoerciveForms.IsCoercive.of_mathlib.{u_1} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  {B : CoerciveForms.ContinuousBilinearForm V} (hB : IsCoercive B) : ∃ α, CoerciveForms.IsCoercive B α
+LinearMap.mkContinuous₂.{u_1, u_2, u_3, u_4, u_6, u_8} {𝕜 : Type u_1} {𝕜₂ : Type u_2} {𝕜₃ : Type u_3} {E : Type u_4}
+  {F : Type u_6} {G : Type u_8} [SeminormedAddCommGroup E] [SeminormedAddCommGroup F] [SeminormedAddCommGroup G]
+  [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜₂] [NontriviallyNormedField 𝕜₃] [NormedSpace 𝕜 E]
+  [NormedSpace 𝕜₂ F] [NormedSpace 𝕜₃ G] {σ₂₃ : 𝕜₂ →+* 𝕜₃} {σ₁₃ : 𝕜 →+* 𝕜₃} [RingHomIsometric σ₂₃]
+  (f : E →ₛₗ[σ₁₃] F →ₛₗ[σ₂₃] G) (C : ℝ) (hC : ∀ (x : E) (y : F), ‖(f x) y‖ ≤ C * ‖x‖ * ‖y‖) : E →SL[σ₁₃] F →SL[σ₂₃] G
+Prod.norm_def.{u_2, u_3} {E : Type u_2} {F : Type u_3} [Norm E] [Norm F] (x : E × F) : ‖x‖ = max ‖x.1‖ ‖x.2‖
+Real.norm_eq_abs (r : ℝ) : ‖r‖ = |r|
+Real.le_norm_self (r : ℝ) : r ≤ ‖r‖
+sq_abs.{u_1} {α : Type u_1} [Ring α] [LinearOrder α] (a : α) : |a| ^ 2 = a ^ 2
+norm_eq_zero.{u_5} {E : Type u_5} [NormedAddGroup E] {a : E} : ‖a‖ = 0 ↔ a = 0
+norm_pos_iff.{u_5} {E : Type u_5} [NormedAddGroup E] {a : E} : 0 < ‖a‖ ↔ a ≠ 0
+sq_eq_zero_iff.{u_1} {M₀ : Type u_1} [MonoidWithZero M₀] {a : M₀} [IsReduced M₀] : a ^ 2 = 0 ↔ a = 0
+mul_eq_zero.{u_1} {M₀ : Type u_1} [MulZeroClass M₀] [NoZeroDivisors M₀] {a b : M₀} : a * b = 0 ↔ a = 0 ∨ b = 0
+le_div_iff₀.{u_3} {G₀ : Type u_3} [GroupWithZero G₀] [PartialOrder G₀] [MulPosReflectLT G₀] {a b c : G₀} (hc : 0 < c) :
+  a ≤ b / c ↔ a * c ≤ b
+le_of_mul_le_mul_right.{u_1} {α : Type u_1} [Mul α] [Zero α] [Preorder α] {a b c : α} [MulPosReflectLE α]
+  (bc : b * a ≤ c * a) (a0 : 0 < a) : b ≤ c
+sub_apply.{u_1, u_2, u_3} {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (Type u_3)} {inst✝ : FunLike F α β}
+  {inst✝¹ : Sub β} {inst✝² : Sub F} [self : IsSubApply F α β] (f g : F) (x : α) : (f - g) x = f x - g x
+add_apply.{u_1, u_2, u_3} {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (Type u_3)} {inst✝ : FunLike F α β}
+  {inst✝¹ : Add β} {inst✝² : Add F} [self : IsAddApply F α β] (f g : F) (x : α) : (f + g) x = f x + g x
+neg_apply.{u_1, u_2, u_3} {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (Type u_3)} {inst✝ : FunLike F α β}
+  {inst✝¹ : Neg β} {inst✝² : Neg F} [self : IsNegApply F α β] (f : F) (x : α) : (-f) x = -f x
+map_sub.{u_7, u_8, u_9} {G : Type u_7} {H : Type u_8} {F : Type u_9} [FunLike F G H] [AddGroup G] [SubtractionMonoid H]
+  [AddMonoidHomClass F G H] (f : F) (a b : G) : f (a - b) = f a - f b

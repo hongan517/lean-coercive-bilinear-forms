@@ -1,0 +1,2 @@
+scanned_files=12
+forbidden_matches=0

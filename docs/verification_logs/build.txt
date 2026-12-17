@@ -1,0 +1,916 @@
+⚠ [1849/1864] Replayed CoerciveForms.Basic.Definitions
+warning: CoerciveForms/Basic/Definitions.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Basic/Definitions.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `noncomputable section`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Basic/Definitions.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Basic/Definitions.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `namespace CoerciveForms`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Basic/Definitions.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Basic/Definitions.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Basic/Definitions.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Basic/Definitions.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/-- A continuous real bilinear form, curried in the order `B x y`. -/
+abbrev ContinuousBilinearForm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :=
+  V →L[ℝ] V →L[ℝ] ℝ`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Basic/Definitions.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Basic/Definitions.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/-- Coercivity of a continuous bilinear form with constant `α`. -/
+structure IsCoercive (B : ContinuousBilinearForm V) (α : ℝ) : Prop where
+  alpha_pos : 0 < α
+  bound : ∀ x : V, α * ‖x‖ ^ 2 ≤ B x x`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Basic/Definitions.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Basic/Definitions.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/-- `u` is a weak solution of `B u v = F v` for every test vector `v`. -/
+def IsWeakSolution (B : ContinuousBilinearForm V) (F : V →L[ℝ] ℝ) (u : V) : Prop :=
+  ∀ v : V, B u v = F v`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Basic/Definitions.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Basic/Definitions.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `end CoerciveForms`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Basic/Definitions.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Basic/Definitions.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before ``.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [1854/1864] Replayed CoerciveForms.Theory.Coercivity
+warning: CoerciveForms/Theory/Coercivity.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Coercivity.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `namespace CoerciveForms`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Coercivity.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Coercivity.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Coercivity.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Coercivity.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `variable {B : ContinuousBilinearForm V} {α : ℝ}`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Coercivity.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Coercivity.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/-- Coercivity implies nonnegativity of the diagonal. -/
+theorem IsCoercive.diag_nonneg (hB : IsCoercive B α) (x : V) : 0 ≤ B x x :=
+  (mul_nonneg hB.alpha_pos.le (sq_nonneg ‖x‖)).trans (hB.bound x)`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Coercivity.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Coercivity.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/--
+For a nonzero vector, coercivity gives a strictly positive diagonal value. -/
+theorem IsCoercive.diag_pos (hB : IsCoercive B α) {x : V} (hx : x ≠ 0) : 0 < B x x :=
+  by
+  have hnorm : 0 < ‖x‖ := norm_pos_iff.mpr hx
+  exact (mul_pos hB.alpha_pos (sq_pos_of_pos hnorm)).trans_le (hB.bound x)`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Coercivity.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Coercivity.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/--
+The named coercivity constant yields Mathlib's existential coercivity notion. -/
+theorem IsCoercive.to_mathlib (hB : IsCoercive B α) : _root_.IsCoercive B :=
+  by
+  refine ⟨α, hB.alpha_pos, ?_⟩
+  intro x
+  simpa [pow_two, mul_assoc] using hB.bound x`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Coercivity.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Coercivity.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/--
+Mathlib's existential coercivity notion supplies a named positive constant. -/
+theorem IsCoercive.of_mathlib (hB : _root_.IsCoercive B) : ∃ α : ℝ, IsCoercive B α :=
+  by
+  rcases hB with ⟨α, hα, hbound⟩
+  refine ⟨α, hα, ?_⟩
+  intro x
+  simpa [pow_two, mul_assoc] using hbound x`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Coercivity.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Coercivity.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/-- The diagonal of a coercive form vanishes exactly at zero. -/
+theorem IsCoercive.diag_eq_zero_iff (hB : IsCoercive B α) (x : V) : B x x = 0 ↔ x = 0 :=
+  by
+  constructor
+  · intro hx
+    have hle : α * ‖x‖ ^ 2 ≤ 0 := by simpa [hx] using hB.bound x
+    have hnonneg : 0 ≤ α * ‖x‖ ^ 2 := mul_nonneg hB.alpha_pos.le (sq_nonneg ‖x‖)
+    have hzero : α * ‖x‖ ^ 2 = 0 := le_antisymm hle hnonneg
+    have hsquare : ‖x‖ ^ 2 = 0 := (mul_eq_zero.mp hzero).resolve_left (ne_of_gt hB.alpha_pos)
+    exact norm_eq_zero.mp (sq_eq_zero_iff.mp hsquare)
+  · rintro rfl
+    simp`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Coercivity.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Coercivity.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `end CoerciveForms`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Coercivity.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Coercivity.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before ``.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [1855/1864] Replayed CoerciveForms.Theory.Injectivity
+warning: CoerciveForms/Theory/Injectivity.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Injectivity.lean:3:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `namespace CoerciveForms`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Injectivity.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Injectivity.lean:3:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Injectivity.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Injectivity.lean:3:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `variable {B : ContinuousBilinearForm V} {α : ℝ}`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Injectivity.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Injectivity.lean:3:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/--
+A coercive form has trivial kernel for the first-variable slice `u ↦ B(u, ·)`. -/
+theorem IsCoercive.eq_zero_of_apply_eq_zero (hB : IsCoercive B α) {u : V} (hu : ∀ v : V, B u v = 0) : u = 0 :=
+  by
+  apply (hB.diag_eq_zero_iff u).mp
+  simpa using hu u`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Injectivity.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Injectivity.lean:3:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `end CoerciveForms`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Injectivity.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Injectivity.lean:3:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before ``.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [1856/1864] Replayed CoerciveForms.Theory.Uniqueness
+warning: CoerciveForms/Theory/Uniqueness.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Uniqueness.lean:3:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `namespace CoerciveForms`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Uniqueness.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Uniqueness.lean:3:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Uniqueness.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Uniqueness.lean:3:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `variable {B : ContinuousBilinearForm V} {α : ℝ}`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Uniqueness.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Uniqueness.lean:3:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/-- Subtracting two weak forms gives the weak form for the difference. -/
+theorem IsWeakSolution.sub {F₁ F₂ : V →L[ℝ] ℝ} {u₁ u₂ : V} (h₁ : IsWeakSolution B F₁ u₁) (h₂ : IsWeakSolution B F₂ u₂) :
+    IsWeakSolution B (F₁ - F₂) (u₁ - u₂) := by
+  intro v
+  rw [map_sub]
+  simp only [sub_apply, h₁ v, h₂ v]`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Uniqueness.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Uniqueness.lean:3:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/-- Weak solutions for the same right-hand side are unique under coercivity. -/
+theorem weakSolution_unique (hB : IsCoercive B α) {F : V →L[ℝ] ℝ} {u₁ u₂ : V} (h₁ : IsWeakSolution B F u₁)
+    (h₂ : IsWeakSolution B F u₂) : u₁ = u₂ :=
+  by
+  have hsub : IsWeakSolution B (F - F) (u₁ - u₂) := h₁.sub h₂
+  have hz : u₁ - u₂ = 0 := hB.eq_zero_of_apply_eq_zero (fun v => by simpa using hsub v)
+  exact sub_eq_zero.mp hz`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Uniqueness.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Uniqueness.lean:3:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `end CoerciveForms`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Uniqueness.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Uniqueness.lean:3:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before ``.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [1857/1864] Replayed CoerciveForms.Theory.Stability
+warning: CoerciveForms/Theory/Stability.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Stability.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `namespace CoerciveForms`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Stability.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Stability.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Stability.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Stability.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `variable {B : ContinuousBilinearForm V} {α : ℝ}`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Stability.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Stability.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/--
+Coercivity gives stability with respect to the continuous right-hand side. -/
+theorem weakSolution_stability (hB : IsCoercive B α) {F₁ F₂ : V →L[ℝ] ℝ} {u₁ u₂ : V} (h₁ : IsWeakSolution B F₁ u₁)
+    (h₂ : IsWeakSolution B F₂ u₂) : α * ‖u₁ - u₂‖ ≤ ‖F₁ - F₂‖ :=
+  by
+  let w := u₁ - u₂
+  let G := F₁ - F₂
+  have hw : IsWeakSolution B G w := h₁.sub h₂
+  have hcoerc : α * ‖w‖ ^ 2 ≤ B w w := hB.bound w
+  have hdiag : B w w = G w := hw w
+  have hop : ‖G w‖ ≤ ‖G‖ * ‖w‖ := G.le_opNorm w
+  have hreal : G w ≤ ‖G w‖ := by
+    rw [Real.norm_eq_abs]
+    exact le_abs_self _
+  change α * ‖w‖ ≤ ‖G‖
+  by_cases hwzero : w = 0
+  · simp [hwzero]
+  · have hnpos : 0 < ‖w‖ := norm_pos_iff.mpr hwzero
+    apply le_of_mul_le_mul_right (a := ‖w‖) ?_ hnpos
+    calc
+      (α * ‖w‖) * ‖w‖ = α * ‖w‖ ^ 2 := by ring
+      _ ≤ B w w := hcoerc
+      _ = G w := hdiag
+      _ ≤ ‖G w‖ := hreal
+      _ ≤ ‖G‖ * ‖w‖ := hop`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Stability.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Stability.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/-- Divided form of the stability estimate. -/
+theorem weakSolution_stability_div (hB : IsCoercive B α) {F₁ F₂ : V →L[ℝ] ℝ} {u₁ u₂ : V} (h₁ : IsWeakSolution B F₁ u₁)
+    (h₂ : IsWeakSolution B F₂ u₂) : ‖u₁ - u₂‖ ≤ (1 / α) * ‖F₁ - F₂‖ :=
+  by
+  have h := weakSolution_stability hB h₁ h₂
+  rw [div_mul_eq_mul_div, one_mul, le_div_iff₀ hB.alpha_pos]
+  simpa [mul_comm] using h`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Stability.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Stability.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `end CoerciveForms`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Stability.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Theory/Stability.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before ``.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [1859/1864] Replayed CoerciveForms.Examples.ScalarExample
+warning: CoerciveForms/Examples/ScalarExample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/ScalarExample.lean:5:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `namespace CoerciveForms`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/ScalarExample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/ScalarExample.lean:5:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `noncomputable section`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/ScalarExample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/ScalarExample.lean:5:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/-- Multiplication on the real line as a continuous bilinear form. -/
+def scalarForm : ContinuousBilinearForm ℝ :=
+  ContinuousLinearMap.mul ℝ ℝ`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/ScalarExample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/ScalarExample.lean:5:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `@[simp]
+theorem scalarForm_apply (x y : ℝ) : scalarForm x y = x * y :=
+  rfl`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/ScalarExample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/ScalarExample.lean:5:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/-- Real multiplication is coercive with constant `1`. -/
+theorem scalarForm_isCoercive : IsCoercive scalarForm 1 :=
+  by
+  constructor
+  · norm_num
+  · intro x
+    simp [scalarForm, pow_two]`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/ScalarExample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/ScalarExample.lean:5:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/-- One is a concrete weak solution for the identity right-hand side. -/
+theorem one_scalar_weakSolution : IsWeakSolution scalarForm (ContinuousLinearMap.id ℝ ℝ) 1 :=
+  by
+  intro v
+  simp [scalarForm]`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/ScalarExample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/ScalarExample.lean:5:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/-- The abstract uniqueness theorem applies to real multiplication. -/
+theorem scalar_weakSolution_unique {F : ℝ →L[ℝ] ℝ} {u₁ u₂ : ℝ} (h₁ : IsWeakSolution scalarForm F u₁)
+    (h₂ : IsWeakSolution scalarForm F u₂) : u₁ = u₂ :=
+  weakSolution_unique scalarForm_isCoercive h₁ h₂`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/ScalarExample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/ScalarExample.lean:5:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/-- A weak solution for the identity functional on `ℝ` must equal `1`. -/
+theorem scalar_weakSolution_eq_one {u : ℝ} (hu : IsWeakSolution scalarForm (ContinuousLinearMap.id ℝ ℝ) u) : u = 1 :=
+  scalar_weakSolution_unique hu one_scalar_weakSolution`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/ScalarExample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/ScalarExample.lean:5:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `end`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/ScalarExample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/ScalarExample.lean:5:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `end CoerciveForms`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/ScalarExample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/ScalarExample.lean:5:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before ``.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [1860/1864] Replayed CoerciveForms.Examples.Counterexample
+warning: CoerciveForms/Examples/Counterexample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/Counterexample.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `namespace CoerciveForms`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/Counterexample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/Counterexample.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `noncomputable section`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/Counterexample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/Counterexample.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/-- The zero continuous bilinear form on the real line. -/
+def zeroForm : ContinuousBilinearForm ℝ :=
+  0`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/Counterexample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/Counterexample.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/-- The zero continuous linear functional on the real line. -/
+def zeroFunctional : ℝ →L[ℝ] ℝ :=
+  0`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/Counterexample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/Counterexample.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/-- Zero is a weak solution for the zero variational equation. -/
+theorem zero_weakSolution : IsWeakSolution zeroForm zeroFunctional 0 :=
+  by
+  intro v
+  simp [zeroForm, zeroFunctional]`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/Counterexample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/Counterexample.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/-- One is also a weak solution for the zero variational equation. -/
+theorem one_weakSolution : IsWeakSolution zeroForm zeroFunctional 1 :=
+  by
+  intro v
+  simp [zeroForm, zeroFunctional]`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/Counterexample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/Counterexample.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/-- The zero form is not coercive with constant `1`. -/
+theorem zeroForm_not_coercive_one : ¬IsCoercive zeroForm 1 :=
+  by
+  intro h
+  have hb := h.bound 1
+  norm_num [zeroForm] at hb`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/Counterexample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/Counterexample.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/-- The zero form is not coercive for any positive constant. -/
+theorem zeroForm_not_coercive_any : ¬∃ α : ℝ, IsCoercive zeroForm α :=
+  by
+  rintro ⟨α, hB⟩
+  have hb := hB.bound 1
+  norm_num [zeroForm] at hb
+  exact (not_le_of_gt hB.alpha_pos) hb`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/Counterexample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/Counterexample.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/-- The two exhibited weak solutions are distinct. -/
+theorem zeroForm_weakSolutions_not_unique :
+    ¬∀ u₁ u₂ : ℝ, IsWeakSolution zeroForm zeroFunctional u₁ → IsWeakSolution zeroForm zeroFunctional u₂ → u₁ = u₂ :=
+  by
+  intro h
+  have h01 := h 0 1 zero_weakSolution one_weakSolution
+  exact zero_ne_one h01`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/Counterexample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/Counterexample.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `end`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/Counterexample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/Counterexample.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `end CoerciveForms`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/Counterexample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/Counterexample.lean:4:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before ``.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [1861/1864] Built CoerciveForms.Examples.NonSymmetricExample (11s)
+warning: CoerciveForms/Examples/NonSymmetricExample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/NonSymmetricExample.lean:8:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `namespace CoerciveForms`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/NonSymmetricExample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/NonSymmetricExample.lean:8:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `noncomputable section`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/NonSymmetricExample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/NonSymmetricExample.lean:8:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/-- The first coordinate is bounded by the product max norm. -/
+theorem abs_fst_le_norm (x : ℝ × ℝ) : |x.1| ≤ ‖x‖ := by
+  simpa only [Prod.norm_def, Real.norm_eq_abs] using (le_max_left |x.1| |x.2|)`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/NonSymmetricExample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/NonSymmetricExample.lean:8:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/-- The second coordinate is bounded by the product max norm. -/
+theorem abs_snd_le_norm (x : ℝ × ℝ) : |x.2| ≤ ‖x‖ := by
+  simpa only [Prod.norm_def, Real.norm_eq_abs] using (le_max_right |x.1| |x.2|)`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/NonSymmetricExample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/NonSymmetricExample.lean:8:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/-- The bilinear map `x₁y₁ + x₂y₂ + x₁y₂` on `ℝ × ℝ`. -/
+def nonSymmetricLinearMap : (ℝ × ℝ) →ₗ[ℝ] (ℝ × ℝ) →ₗ[ℝ] ℝ
+    where
+  toFun
+    x :=
+    { toFun := fun y => x.1 * y.1 + x.2 * y.2 + x.1 * y.2
+      map_add' := by
+        intro y z
+        simp only [Prod.fst_add, Prod.snd_add]
+        ring
+      map_smul' := by
+        intro c y
+        simp only [Prod.smul_fst, Prod.smul_snd, smul_eq_mul, RingHom.id_apply]
+        ring }
+  map_add' := by
+    intro x x'
+    apply LinearMap.ext
+    intro y
+    change
+      (x + x').1 * y.1 + (x + x').2 * y.2 + (x + x').1 * y.2 =
+        (x.1 * y.1 + x.2 * y.2 + x.1 * y.2) + (x'.1 * y.1 + x'.2 * y.2 + x'.1 * y.2)
+    simp only [Prod.fst_add, Prod.snd_add]
+    ring
+  map_smul' := by
+    intro c x
+    apply LinearMap.ext
+    intro y
+    change (c • x).1 * y.1 + (c • x).2 * y.2 + (c • x).1 * y.2 = c * (x.1 * y.1 + x.2 * y.2 + x.1 * y.2)
+    simp only [Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
+    ring`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/NonSymmetricExample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/NonSymmetricExample.lean:8:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/-- A uniform continuity estimate for the nonsymmetric bilinear map. -/
+theorem nonSymmetricLinearMap_norm_bound (x y : ℝ × ℝ) : ‖nonSymmetricLinearMap x y‖ ≤ 3 * ‖x‖ * ‖y‖ :=
+  by
+  have hx₁ := abs_fst_le_norm x
+  have hx₂ := abs_snd_le_norm x
+  have hy₁ := abs_fst_le_norm y
+  have hy₂ := abs_snd_le_norm y
+  change |x.1 * y.1 + x.2 * y.2 + x.1 * y.2| ≤ 3 * ‖x‖ * ‖y‖
+  calc
+    |x.1 * y.1 + x.2 * y.2 + x.1 * y.2| ≤ |x.1 * y.1| + |x.2 * y.2| + |x.1 * y.2| :=
+      by
+      have h₁ := abs_add_le (x.1 * y.1) (x.2 * y.2)
+      have h₂ := abs_add_le (x.1 * y.1 + x.2 * y.2) (x.1 * y.2)
+      linarith
+    _ = |x.1| * |y.1| + |x.2| * |y.2| + |x.1| * |y.2| := by rw [abs_mul, abs_mul, abs_mul]
+    _ ≤ ‖x‖ * ‖y‖ + ‖x‖ * ‖y‖ + ‖x‖ * ‖y‖ := by gcongr
+    _ = 3 * ‖x‖ * ‖y‖ := by ring`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/NonSymmetricExample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/NonSymmetricExample.lean:8:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/-- The same nonsymmetric form as a continuous bilinear map. -/
+def nonSymmetricForm : ContinuousBilinearForm (ℝ × ℝ) :=
+  nonSymmetricLinearMap.mkContinuous₂ 3 nonSymmetricLinearMap_norm_bound`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/NonSymmetricExample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/NonSymmetricExample.lean:8:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `@[simp]
+theorem nonSymmetricForm_apply (x y : ℝ × ℝ) : nonSymmetricForm x y = x.1 * y.1 + x.2 * y.2 + x.1 * y.2 :=
+  rfl`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/NonSymmetricExample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/NonSymmetricExample.lean:8:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/-- The nonsymmetric form is coercive with constant `1 / 2`. -/
+theorem nonSymmetricForm_isCoercive : IsCoercive nonSymmetricForm (1 / 2) :=
+  by
+  constructor
+  · norm_num
+  · intro x
+    have hnorm_sq : ‖x‖ ^ 2 ≤ x.1 ^ 2 + x.2 ^ 2 :=
+      by
+      simp only [Prod.norm_def, Real.norm_eq_abs]
+      rcases le_total |x.1| |x.2| with h | h
+      · rw [max_eq_right h]
+        simp only [sq_abs]
+        nlinarith [sq_nonneg x.1, sq_nonneg x.2]
+      · rw [max_eq_left h]
+        simp only [sq_abs]
+        nlinarith [sq_nonneg x.1, sq_nonneg x.2]
+    have hdiag : (1 / 2 : ℝ) * (x.1 ^ 2 + x.2 ^ 2) ≤ nonSymmetricForm x x :=
+      by
+      simp only [nonSymmetricForm_apply]
+      nlinarith [sq_nonneg (x.1 + x.2)]
+    calc
+      (1 / 2 : ℝ) * ‖x‖ ^ 2 ≤ (1 / 2 : ℝ) * (x.1 ^ 2 + x.2 ^ 2) := by gcongr
+      _ ≤ nonSymmetricForm x x := hdiag`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/NonSymmetricExample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/NonSymmetricExample.lean:8:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/-- The form is genuinely nonsymmetric. -/
+theorem nonSymmetricForm_not_symmetric : nonSymmetricForm (1, 0) (0, 1) ≠ nonSymmetricForm (0, 1) (1, 0) := by
+  norm_num [nonSymmetricForm_apply]`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/NonSymmetricExample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/NonSymmetricExample.lean:8:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/-- This positive witness locks the weak-solution variable order: for the
+right-hand side `F(v) = v₁ + v₂`, the vector `u = (1,0)` is a weak solution. -/
+theorem nonSymmetricForm_variable_order : IsWeakSolution nonSymmetricForm (nonSymmetricForm (1, 0)) (1, 0) :=
+  by
+  intro v
+  simp [nonSymmetricForm_apply]`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/NonSymmetricExample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/NonSymmetricExample.lean:8:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/-- The swapped equation `∀ v, B v u = F v` fails for the same right-hand side
+and solution vector, so the positive witness discriminates the variable order. -/
+theorem nonSymmetricForm_variable_order_swap_fails :
+    ¬(∀ v : ℝ × ℝ, nonSymmetricForm v (1, 0) = nonSymmetricForm (1, 0) v) :=
+  by
+  intro h
+  have hv := h (0, 1)
+  norm_num [nonSymmetricForm_apply] at hv`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/NonSymmetricExample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/NonSymmetricExample.lean:8:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `end`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/NonSymmetricExample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/NonSymmetricExample.lean:8:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `end CoerciveForms`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/NonSymmetricExample.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CoerciveForms/Examples/NonSymmetricExample.lean:8:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before ``.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+✔ [1862/1864] Built CoerciveForms (7.9s)
+✔ [1863/1864] Built Main (7.9s)
+Build completed successfully (1864 jobs).
