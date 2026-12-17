@@ -1,9 +1,21 @@
+/-
+Copyright (c) 2026 hongan517. All rights reserved.
+No license has been selected.
+Authors: hongan517
+-/
+
 import CoerciveForms.Theory.Uniqueness
 import Mathlib.Analysis.Normed.Group.Constructions
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-! # Nonsymmetric example and variable order
+
+A coercive nonsymmetric form on `ℝ × ℝ`, together with a positive weak-solution
+witness and a proof that the swapped equation fails.
+-/
 
 namespace CoerciveForms
 

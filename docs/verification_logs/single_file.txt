@@ -1,35 +1,3 @@
-CoerciveForms/Basic/Definitions.lean exit=0
-CoerciveForms/Theory/Coercivity.lean exit=0
-CoerciveForms/Theory/Injectivity.lean exit=0
-CoerciveForms/Theory/Uniqueness.lean exit=0
-CoerciveForms/Theory/Stability.lean exit=0
-CoerciveForms/Examples/ScalarExample.lean exit=0
-CoerciveForms/Examples/Counterexample.lean exit=0
-CoerciveForms/Examples/NonSymmetricExample.lean exit=0
-CoerciveForms.lean exit=0
-Main.lean exit=0
-'CoerciveForms.IsCoercive.to_mathlib' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CoerciveForms.IsCoercive.of_mathlib' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CoerciveForms.IsCoercive.diag_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CoerciveForms.IsCoercive.eq_zero_of_apply_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CoerciveForms.IsWeakSolution.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CoerciveForms.weakSolution_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CoerciveForms.weakSolution_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CoerciveForms.weakSolution_stability_div' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CoerciveForms.scalarForm_isCoercive' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CoerciveForms.scalar_weakSolution_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CoerciveForms.zero_weakSolution' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CoerciveForms.one_weakSolution' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CoerciveForms.zeroForm_not_coercive_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CoerciveForms.zeroForm_weakSolutions_not_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CoerciveForms.zeroForm_not_coercive_any' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CoerciveForms.one_scalar_weakSolution' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CoerciveForms.scalar_weakSolution_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CoerciveForms.nonSymmetricForm_isCoercive' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CoerciveForms.nonSymmetricForm_not_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CoerciveForms.nonSymmetricForm_variable_order' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CoerciveForms.nonSymmetricForm_variable_order_swap_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
-Audit.lean exit=0
 ContinuousLinearMap.{u_1, u_2, u_3, u_4} {R : Type u_1} {S : Type u_2} [Semiring R] [Semiring S] (σ : R →+* S)
   (M : Type u_3) [TopologicalSpace M] [AddCommMonoid M] (M₂ : Type u_4) [TopologicalSpace M₂] [AddCommMonoid M₂]
   [Module R M] [Module S M₂] : Type (max u_3 u_4)
@@ -85,4 +53,43 @@ neg_apply.{u_1, u_2, u_3} {F : Type u_1} {α : outParam (Type u_2)} {β : outPar
 map_sub.{u_7, u_8, u_9} {G : Type u_7} {H : Type u_8} {F : Type u_9} [FunLike F G H] [AddGroup G] [SubtractionMonoid H]
   [AddMonoidHomClass F G H] (f : F) (a b : G) : f (a - b) = f a - f b
 ApiCheck.lean exit=0
+'CoerciveForms.IsCoercive.to_mathlib' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoerciveForms.IsCoercive.of_mathlib' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoerciveForms.IsCoercive.diag_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoerciveForms.IsCoercive.diag_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoerciveForms.IsCoercive.diag_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoerciveForms.IsCoercive.eq_zero_of_apply_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoerciveForms.IsWeakSolution.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoerciveForms.weakSolution_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoerciveForms.weakSolution_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoerciveForms.weakSolution_stability_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoerciveForms.scalarForm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoerciveForms.scalarForm_isCoercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoerciveForms.scalar_weakSolution_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoerciveForms.zero_weakSolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoerciveForms.one_weakSolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoerciveForms.zeroForm_not_coercive_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoerciveForms.zeroForm_weakSolutions_not_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoerciveForms.zeroForm_not_coercive_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoerciveForms.one_scalar_weakSolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoerciveForms.scalar_weakSolution_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoerciveForms.abs_fst_le_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoerciveForms.abs_snd_le_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoerciveForms.nonSymmetricLinearMap_norm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoerciveForms.nonSymmetricForm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoerciveForms.nonSymmetricForm_isCoercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoerciveForms.nonSymmetricForm_not_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoerciveForms.nonSymmetricForm_variable_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoerciveForms.nonSymmetricForm_variable_order_swap_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.lean exit=0
+CoerciveForms/Basic/Definitions.lean exit=0
+CoerciveForms/Examples/Counterexample.lean exit=0
+CoerciveForms/Examples/NonSymmetricExample.lean exit=0
+CoerciveForms/Examples/ScalarExample.lean exit=0
+CoerciveForms/Theory/Coercivity.lean exit=0
+CoerciveForms/Theory/Injectivity.lean exit=0
+CoerciveForms/Theory/Stability.lean exit=0
+CoerciveForms/Theory/Uniqueness.lean exit=0
+CoerciveForms.lean exit=0
+Main.lean exit=0
 exit_codes=12 all_passed=yes

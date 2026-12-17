@@ -1,5 +1,17 @@
+/-
+Copyright (c) 2026 hongan517. All rights reserved.
+No license has been selected.
+Authors: hongan517
+-/
+
 import Mathlib.Analysis.Normed.Group.Real
 import Mathlib.Analysis.Normed.Operator.Basic
+
+/-! # Core definitions
+
+Continuous real bilinear forms, coercivity with an explicit constant, and the
+weak-solution predicate in solution-first/test-second order.
+-/
 
 noncomputable section
 

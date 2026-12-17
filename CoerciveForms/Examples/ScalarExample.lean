@@ -1,6 +1,18 @@
+/-
+Copyright (c) 2026 hongan517. All rights reserved.
+No license has been selected.
+Authors: hongan517
+-/
+
 import CoerciveForms.Theory.Uniqueness
 import Mathlib.Analysis.Normed.Operator.Mul
 import Mathlib.Tactic.NormNum
+
+/-! # Scalar example
+
+Real multiplication as a coercive continuous bilinear form, with the identity
+right-hand side and the concrete weak solution `u = 1`.
+-/
 
 namespace CoerciveForms
 

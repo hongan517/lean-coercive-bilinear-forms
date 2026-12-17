@@ -8,7 +8,9 @@
 
 ## 1. Summary
 
-All Lake library targets build successfully, and all 12 project-owned Lean files pass individual checks. The forbidden-proof scan reports no matches. The axiom audit reports only the standard Lean/Mathlib axioms `propext`, `Classical.choice`, and `Quot.sound` for every audited theorem. No project-defined axiom, `sorry`, or `admit` is used.
+The project builds successfully from a clean project build directory. All 12 project-owned Lean files pass individual checks. The forbidden-proof scan reports no matches. The axiom audit covers the 28 declarations listed in `Audit.lean`, currently all 28 public theorems; the verification script pins that count, asserts that the requested and observed declaration sets match, requires the exact axiom set `propext`, `Classical.choice`, and `Quot.sound` for every declaration, rejects empty or mismatched sets, and rejects unexpected audit output. All 39 scanner/verifier regression tests pass. The driver also pins 12 project-owned Lean files and 39 regression tests, clears ambient `LEAN_OPTIONS`, and checks existing build logs in `--no-build` mode. No Lean warning is present in the checked logs.
+
+Stage B made only engineering, documentation, and comment/header changes. It did not change the core mathematical definitions, theorem statements, typeclass assumptions, or proof logic.
 
 These checks establish Lean kernel acceptance of the stated propositions and absence of the scanned proof escapes. They do not replace mathematical review of whether the statements faithfully encode the intended mathematics.
 
@@ -20,27 +22,47 @@ The versions are pinned by:
 - `lakefile.toml`
 - `lake-manifest.json`
 
-The project imports focused Mathlib modules rather than the whole `Mathlib` umbrella. This keeps the build graph smaller while retaining the standard Mathlib structures and lemmas.
+The project imports focused Mathlib modules rather than the whole `Mathlib` umbrella. The verification script sets `LEAN_NUM_THREADS=1` and builds project modules in dependency order with one `lake build <target>` invocation at a time before the aggregate build, preventing concurrent Mathlib workers from exhausting memory. It removes ambient `LEAN_OPTIONS` so host-specific options cannot change warning or elaboration behavior.
+
+Primary reproduction command:
+
+```bash
+python scripts/verify.py
+```
+
+On Windows, use `py` instead of `python` if that is the available launcher. Avoid `lake update` when reproducing the locked dependency graph.
 
 ## 3. Executed checks
 
-### 3.1 Full build
+### 3.1 Clean full build
+
+The existing `.lake/build` directory was moved aside before this run, so all project modules were rebuilt rather than replayed.
 
 Command:
 
 ```bash
-lake build
+python scripts/verify.py
 ```
 
-Result:
+The build phase invokes `lake build <target>` serially for each entry in `BUILD_TARGETS`, in dependency order, and then runs the aggregate `lake build`. This avoids concurrent Mathlib workers exhausting memory; `LEAN_NUM_THREADS=1` is also set for every subprocess.
+
+Final aggregate result:
 
 ```text
+$ lake build
 Build completed successfully (1864 jobs).
 ```
 
-Exit code: `0`.
+Measured from `docs/verification_logs/build.txt`:
 
-The recorded run was incremental and replayed up-to-date jobs; the changed modules were rebuilt and the build graph completed all 1864 jobs. The log contains Mathlib style-header warnings about missing copyright headers and module docstrings, but no errors.
+```text
+built=10
+replayed=0
+warnings=0
+errors=0
+```
+
+All 11 serialized Lake invocations exited successfully. Exit code: `0`.
 
 Full output: `docs/verification_logs/build.txt`.
 
@@ -79,11 +101,11 @@ forbidden_matches=0
 
 Exit code: `0`.
 
-The scanner checks project-owned Lean sources for the tokens `sorry`, `admit`, `axiom`, and `sorryAx`. It is a lexical guard, not a complete proof-escape analyzer; the axiom audit below is the stronger kernel-level check.
+The scanner discovers project-owned Lean files dynamically, excludes dependency/build directories, masks comments, non-interpolated string literals, character literals, and raw strings, and scans the whole masked source so multi-line options are not missed. Character literals are recognized only at token boundaries with a valid body, so identifier primes cannot hide later code. Guillemet-quoted names are skipped lexically but scanned because they can alias proof escapes such as `«sorryAx»`; every brace-containing string is scanned conservatively regardless of prefix because it may be an interpolation. It checks for, among other tokens, `sorry`, `admit`, `axiom`, `sorryAx`, `native_decide`, `unsafe`, `opaque`, `implemented_by`, `run_cmd`, `run_tac`, `run_meta`, `run_elab`, `macro`, `macro_rules`, `elab`, `elab_rules`, `command_elab`, `term_elab`, `mkSorry`, `admitGoal`, `addDecl`, `addDeclCore`, `addAndCompile`, `axiomDecl`, `thmDecl`, `trustCompiler`, `ofReduceBool`, `lcProof`, `unsafeCast`, `bv_decide`, `meta`, `syntax`, `partial`, `extern`, keyed tactic/elaborator attributes, `initialize`, `builtin_initialize`, `init`, `IO`, `#eval`, `#exit`, `decide +native`, and `debug.skipKernelTC` including guillemet-quoted option components with or without whitespace. It is a lexical guard, not a complete proof-escape analyzer; the axiom audit below is the stronger kernel-level check.
 
 Full output: `docs/verification_logs/forbidden_scan.txt`.
 
-### 3.4 Axiom audit
+### 3.4 Axiom audit and allowlist assertion
 
 Command:
 
@@ -93,7 +115,7 @@ lake env lean Audit.lean
 
 Result: exit code `0`.
 
-The audit covers 21 declarations, including the coercivity/kernel theorems, weak-solution subtraction and uniqueness, both stability forms, the Mathlib bridge lemmas, the scalar instance, the zero-form counterexample, and the nonsymmetric instance with both variable-order witnesses.
+The audit covers the 28 declarations listed in `Audit.lean`, currently all public theorems in the project, including the diagonal coercivity results, Mathlib bridge lemmas, first-variable kernel theorem, weak-solution subtraction and uniqueness, both stability forms, scalar and zero-form results, nonsymmetric helper lemmas, and both variable-order witnesses.
 
 Every audited declaration reports exactly:
 
@@ -101,11 +123,38 @@ Every audited declaration reports exactly:
 [propext, Classical.choice, Quot.sound]
 ```
 
-No project-defined axiom appears.
+`scripts/verify.py` additionally:
+
+- extracts the expected declaration names from `Audit.lean`;
+- requires exactly 28 audit commands, preventing silent coverage shrinkage;
+- compares them with the declarations actually reported by Lean;
+- rejects missing, duplicate, or unexpected declarations;
+- rejects unexpected nonempty output lines in the axiom audit log;
+- requires the exact axiom set `propext`, `Classical.choice`, and `Quot.sound` for every audited declaration;
+- rejects empty or mismatched axiom sets, so an unaudited proof escape cannot pass by reporting no axioms.
 
 Full output: `docs/verification_logs/axioms.txt`.
 
-### 3.5 API declaration checks
+### 3.5 Scanner and verifier regression tests
+
+Command:
+
+```bash
+python -m unittest discover -s scripts -p 'test_*.py' -v
+```
+
+Result:
+
+```text
+Ran 39 tests
+OK
+```
+
+Exit code: `0`. The tests cover ordinary forbidden tokens, metaprogramming and trusted-computation tokens, guillemet-quoted `debug.skipKernelTC` components with or without whitespace, identifier-prime character-literal and backslash bypasses, keyed tactic/elaborator attributes, initializers and IO, nested comments, string and character literals including the backslash character, brace-containing interpolation forms including `m!`, `println!`, comment-separated prefixes, and nested strings, guillemet-quoted identifiers including `«sorryAx»`, raw strings, multi-line `set_option` handling, dynamic discovery with dependency-tree exclusion, pinned audit count, exact nonempty axiom sets, unexpected audit output, primed declaration names including the empty-axiom form, source/test count gates, serialized build sequencing, early build failure, CI driver configuration, and the Lean-warning gate.
+
+Full output: `docs/verification_logs/tests.txt`.
+
+### 3.6 API declaration checks
 
 Command:
 
@@ -119,9 +168,47 @@ The check prints the inferred types of the key Mathlib declarations used by the 
 
 Full output: `docs/verification_logs/api_checks.txt`.
 
-## 4. Mathematical fidelity review
+### 3.7 Unified verification driver
 
-The review criteria are:
+The complete clean-build run executed all gates through the same driver:
+
+```bash
+python scripts/verify.py
+```
+
+Exact summary:
+
+```text
+BUILD_EXIT=0 SCAN_EXIT=0 TEST_EXIT=0 AXIOM_EXIT=0 API_EXIT=0 SINGLE_FILE_EXIT=0
+lean_files=12
+audited_declarations=28
+axiom_allowlist=Classical.choice,Quot.sound,propext
+axiom_violations=0
+count_violations=0
+lean_warnings=0
+ALL_CHECKS_PASSED
+```
+
+Exit code: `0`. The driver also rejects any `warning:` line in the build, axiom, API, or single-file logs, so a `sorry` warning cannot pass merely because Lean returned exit code zero. In `--no-build` mode it still checks an existing `docs/verification_logs/build.txt`. It pins the 12 Lean files, 28 audit commands, and 39 regression tests.
+
+## 4. Continuous integration
+
+`.github/workflows/ci.yml` runs on pushes to `main`, pull requests targeting `main`, and manual dispatches.
+
+The workflow uses:
+
+- `actions/checkout@v4`;
+- `leanprover/lean-action@v1.7.1` with `auto-config: false`, `build: false`, `test: false`, `lint: false`, `mk_all-check: false`, and `use-mathlib-cache: true`;
+- `LEAN_NUM_THREADS=1`;
+- `python3 scripts/verify.py` after the action's toolchain/cache setup, so the build and all gates run against fresh CI output.
+
+The action inputs were checked against the `v1.7.1` `action.yml`. The action is used for toolchain and Mathlib-cache setup only; the project driver performs the build, scanner/regression tests, exact axiom audit, API checks, single-file checks, and warning gate. This avoids checking a stale committed build log in CI.
+
+`mk_all-check` is intentionally disabled. `lake exe mk_all --check` fails with `no such file or directory: Main` because the `Main` library has no `Main/` directory, while `lake exe mk_all --lib CoerciveForms --check` reports `CoerciveForms.lean` as out of date because its imports are not sorted. Enabling the check would fail for structural reasons unrelated to proof correctness.
+
+## 5. Mathematical fidelity review
+
+The Stage A independent mathematical/API audit passed with no Critical, High, or Medium findings. The reviewed criteria were:
 
 - coercivity means `0 < α` and `α * ‖x‖² ≤ B x x` for every `x`;
 - weak solutions quantify over every test vector `v` and use the order `B u v = F v`;
@@ -132,9 +219,9 @@ The review criteria are:
 - the zero-form example proves failure of uniqueness and failure of coercivity for every positive constant;
 - documentation does not claim the full Lax--Milgram existence theorem.
 
-Final independent review status: **mathematical fidelity review passed**. The pre-commit privacy, security, reproducibility, and evidence review reported no security concerns or code logic errors; its only blocking item was the stale pending-status line in this section, which has now been replaced. The variable-order witness was independently rechecked after the fix: the positive witness holds in the intended order and the swapped equation is proved to fail.
+Stage B added documentation clarifications that the transpose has the same diagonal and remains coercive, and that the stability estimate is Lipschitz stability on the domain where solutions exist. The independent Stage B documentation review confirmed that these clarifications are mathematically accurate. Stage B did not alter any of the reviewed Lean definitions, theorem statements, typeclass assumptions, or proofs.
 
-## 5. Scope limitations
+## 6. Scope limitations
 
 The project does not formalize:
 
@@ -146,10 +233,18 @@ The project does not formalize:
 
 The positive examples live on `ℝ` and `ℝ × ℝ`, which are complete and finite-dimensional. The abstract theorems are stated for an arbitrary real normed space, but the examples alone do not demonstrate that generality.
 
-## 6. Evidence files
+The forbidden-token scanner is lexical and does not analyze arbitrary Lean metaprogramming. The axiom audit is the stronger check for the declarations it covers.
+
+## 7. Evidence files
 
 - `docs/verification_logs/build.txt`
 - `docs/verification_logs/single_file.txt`
 - `docs/verification_logs/forbidden_scan.txt`
+- `docs/verification_logs/tests.txt`
 - `docs/verification_logs/axioms.txt`
 - `docs/verification_logs/api_checks.txt`
+- `scripts/scan_forbidden.py`
+- `scripts/verify.py`
+- `scripts/test_scan_forbidden.py`
+- `scripts/test_verify.py`
+- `.github/workflows/ci.yml`

@@ -1,4 +1,16 @@
+/-
+Copyright (c) 2026 hongan517. All rights reserved.
+No license has been selected.
+Authors: hongan517
+-/
+
 import CoerciveForms.Theory.Injectivity
+
+/-! # Uniqueness of weak solutions
+
+Subtraction of weak forms and uniqueness from triviality of the first-variable
+kernel.
+-/
 
 namespace CoerciveForms
 

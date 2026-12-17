@@ -1,0 +1,44 @@
+test_detects_additional_metaprogramming_tokens (test_scan_forbidden.ForbiddenMatchTests.test_detects_additional_metaprogramming_tokens) ... ok
+test_detects_code_after_identifier_prime (test_scan_forbidden.ForbiddenMatchTests.test_detects_code_after_identifier_prime) ... ok
+test_detects_comment_separated_interpolation (test_scan_forbidden.ForbiddenMatchTests.test_detects_comment_separated_interpolation) ... ok
+test_detects_guillemet_skip_kernel_option (test_scan_forbidden.ForbiddenMatchTests.test_detects_guillemet_skip_kernel_option) ... ok
+test_detects_initializers_and_io (test_scan_forbidden.ForbiddenMatchTests.test_detects_initializers_and_io) ... ok
+test_detects_keyed_tactic_and_elaborator_attributes (test_scan_forbidden.ForbiddenMatchTests.test_detects_keyed_tactic_and_elaborator_attributes) ... ok
+test_detects_m_interpolation (test_scan_forbidden.ForbiddenMatchTests.test_detects_m_interpolation) ... ok
+test_detects_meta_syntax_and_tactic_attribute (test_scan_forbidden.ForbiddenMatchTests.test_detects_meta_syntax_and_tactic_attribute) ... ok
+test_detects_metaprogramming_and_trusted_computation_tokens (test_scan_forbidden.ForbiddenMatchTests.test_detects_metaprogramming_and_trusted_computation_tokens) ... ok
+test_detects_multiline_skip_kernel_option (test_scan_forbidden.ForbiddenMatchTests.test_detects_multiline_skip_kernel_option) ... ok
+test_detects_native_decide_and_exit (test_scan_forbidden.ForbiddenMatchTests.test_detects_native_decide_and_exit) ... ok
+test_detects_println_interpolation (test_scan_forbidden.ForbiddenMatchTests.test_detects_println_interpolation) ... ok
+test_detects_sorry_after_backslash_char_literal (test_scan_forbidden.ForbiddenMatchTests.test_detects_sorry_after_backslash_char_literal) ... ok
+test_detects_sorry_after_guillemet_comment_marker (test_scan_forbidden.ForbiddenMatchTests.test_detects_sorry_after_guillemet_comment_marker) ... ok
+test_detects_sorry_after_nested_string_in_interpolation (test_scan_forbidden.ForbiddenMatchTests.test_detects_sorry_after_nested_string_in_interpolation) ... ok
+test_detects_sorry_after_quote_char_literal (test_scan_forbidden.ForbiddenMatchTests.test_detects_sorry_after_quote_char_literal) ... ok
+test_detects_sorry_after_raw_string (test_scan_forbidden.ForbiddenMatchTests.test_detects_sorry_after_raw_string) ... ok
+test_detects_sorry_ax_inside_guillemet_identifier (test_scan_forbidden.ForbiddenMatchTests.test_detects_sorry_ax_inside_guillemet_identifier) ... ok
+test_detects_sorry_in_code (test_scan_forbidden.ForbiddenMatchTests.test_detects_sorry_in_code) ... ok
+test_detects_sorry_inside_interpolated_string (test_scan_forbidden.ForbiddenMatchTests.test_detects_sorry_inside_interpolated_string) ... ok
+test_guillemet_identifier_without_forbidden_token_is_clean (test_scan_forbidden.ForbiddenMatchTests.test_guillemet_identifier_without_forbidden_token_is_clean) ... ok
+test_masks_char_literals (test_scan_forbidden.ForbiddenMatchTests.test_masks_char_literals) ... ok
+test_masks_nested_block_comments (test_scan_forbidden.ForbiddenMatchTests.test_masks_nested_block_comments) ... ok
+test_masks_string_literals (test_scan_forbidden.ForbiddenMatchTests.test_masks_string_literals) ... ok
+test_main_detects_bypass_and_excludes_dependency_tree (test_scan_forbidden.ScannerIntegrationTests.test_main_detects_bypass_and_excludes_dependency_tree) ... ok
+test_audit_declaration_count_is_pinned (test_verify.AxiomAuditTests.test_audit_declaration_count_is_pinned) ... ok
+test_empty_axiom_set_is_rejected (test_verify.AxiomAuditTests.test_empty_axiom_set_is_rejected) ... ok
+test_expected_axiom_set_is_accepted (test_verify.AxiomAuditTests.test_expected_axiom_set_is_accepted) ... ok
+test_primed_declaration_name_is_parsed (test_verify.AxiomAuditTests.test_primed_declaration_name_is_parsed) ... ok
+test_unexpected_audit_output_is_rejected (test_verify.AxiomAuditTests.test_unexpected_audit_output_is_rejected) ... ok
+test_unexpected_nonempty_axiom_set_is_rejected (test_verify.AxiomAuditTests.test_unexpected_nonempty_axiom_set_is_rejected) ... ok
+test_build_runs_project_targets_one_at_a_time (test_verify.BuildGateTests.test_build_runs_project_targets_one_at_a_time) ... ok
+test_build_stops_after_failed_target (test_verify.BuildGateTests.test_build_stops_after_failed_target) ... ok
+test_ci_runs_full_verification_driver (test_verify.CIConfigTests.test_ci_runs_full_verification_driver) ... ok
+test_count_gate_accepts_expected_counts (test_verify.CountGateTests.test_count_gate_accepts_expected_counts) ... ok
+test_count_gate_rejects_missing_lean_file (test_verify.CountGateTests.test_count_gate_rejects_missing_lean_file) ... ok
+test_count_gate_rejects_missing_regression_test (test_verify.CountGateTests.test_count_gate_rejects_missing_regression_test) ... ok
+test_warning_gate_accepts_clean_log (test_verify.WarningGateTests.test_warning_gate_accepts_clean_log) ... ok
+test_warning_gate_rejects_sorry_warning (test_verify.WarningGateTests.test_warning_gate_rejects_sorry_warning) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 0.058s
+
+OK

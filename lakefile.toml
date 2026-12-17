@@ -8,6 +8,7 @@ pp.unicode.fun = true
 relaxedAutoImplicit = false
 autoImplicit = false
 weak.linter.mathlibStandardSet = true
+linter.style.header.license = "No license has been selected."
 maxSynthPendingDepth = 3
 
 [[require]]

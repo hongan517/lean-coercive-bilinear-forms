@@ -1,5 +1,17 @@
+/-
+Copyright (c) 2026 hongan517. All rights reserved.
+No license has been selected.
+Authors: hongan517
+-/
+
 import CoerciveForms.Theory.Uniqueness
 import Mathlib.Tactic.Ring
+
+/-! # Stability of weak solutions
+
+Operator-norm stability estimates for two right-hand sides, including the
+divided form with constant `1 / α`.
+-/
 
 namespace CoerciveForms
 

@@ -1,4 +1,15 @@
+/-
+Copyright (c) 2026 hongan517. All rights reserved.
+No license has been selected.
+Authors: hongan517
+-/
+
 import CoerciveForms.Theory.Coercivity
+
+/-! # First-variable kernel
+
+Coercivity makes the first-variable slice `u ↦ B(u, ·)` have trivial kernel.
+-/
 
 namespace CoerciveForms
 

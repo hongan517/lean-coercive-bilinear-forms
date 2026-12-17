@@ -1,5 +1,17 @@
+/-
+Copyright (c) 2026 hongan517. All rights reserved.
+No license has been selected.
+Authors: hongan517
+-/
+
 import CoerciveForms.Basic.Definitions
 import Mathlib.Tactic.NormNum
+
+/-! # Zero-form counterexample
+
+The zero form on `ℝ` has two distinct weak solutions for the zero right-hand
+side and is not coercive for any positive constant.
+-/
 
 namespace CoerciveForms
 

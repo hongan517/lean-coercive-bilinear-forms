@@ -1,5 +1,17 @@
+/-
+Copyright (c) 2026 hongan517. All rights reserved.
+No license has been selected.
+Authors: hongan517
+-/
+
 import CoerciveForms.Basic.Definitions
 import Mathlib.Analysis.Normed.Operator.NormedSpace
+
+/-! # Diagonal coercivity consequences
+
+Diagonal nonnegativity, strict positivity away from zero, the diagonal zero
+characterization, and bridges to Mathlib's existential coercivity predicate.
+-/
 
 namespace CoerciveForms
 
