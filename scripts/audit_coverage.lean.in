@@ -1,0 +1,29 @@
+{{IMPORTS}}
+import Lean
+
+open Lean
+
+/- List the public theorem constants declared by the formal project modules. -/
+run_cmd do
+  let env ← getEnv
+  let expectedModules : Array Name := #[{{MODULES}}]
+  let mut seenModules : NameSet := {}
+  let mut found : Array (Name × Name) := #[]
+
+  for i in [0:env.header.modules.size] do
+    let moduleName := env.header.modules[i]!.module
+    if expectedModules.contains moduleName then
+      seenModules := seenModules.insert moduleName
+      for info in env.header.moduleData[i]!.constants do
+        if info.isTheorem && !info.name.isInternal then
+          found := found.push (info.name, moduleName)
+
+  for moduleName in expectedModules do
+    unless seenModules.contains moduleName do
+      throwError s!"formal source module was not imported: {moduleName}"
+    IO.println s!"MODULE\t{moduleName}"
+
+  found := found.qsort (fun a b => a.1.toString < b.1.toString)
+  for (name, moduleName) in found do
+    IO.println s!"THEOREM\t{name}\t{moduleName}"
+  IO.println s!"SUMMARY\tdiscovered={found.size}"

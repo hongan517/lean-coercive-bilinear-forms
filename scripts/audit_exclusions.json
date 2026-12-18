@@ -1,0 +1,7 @@
+{
+  "CoerciveForms.IsCoercive.alpha_pos": "Structure projection exposing the alpha_pos field; not an independent mathematical conclusion.",
+  "CoerciveForms.IsCoercive.bound": "Structure projection exposing the bound field; not an independent mathematical conclusion.",
+  "CoerciveForms.scalarForm.eq_1": "Definitional simp equation for scalarForm; the mathematical result scalar_weakSolution_eq_one is audited separately.",
+  "CoerciveForms.zeroForm.eq_1": "Definitional simp equation for zeroForm; not an independent mathematical conclusion.",
+  "CoerciveForms.zeroFunctional.eq_1": "Definitional simp equation for zeroFunctional; not an independent mathematical conclusion."
+}

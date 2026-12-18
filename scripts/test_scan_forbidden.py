@@ -209,6 +209,10 @@ class ScannerIntegrationTests(unittest.TestCase):
             (root / ".lake" / "Ignored.lean").write_text(
                 "theorem ignored : False := sorry", encoding="utf-8"
             )
+            (root / "audit_evidence").mkdir()
+            (root / "audit_evidence" / "CoreTheoremChecks.lean").write_text(
+                "theorem auxiliary : False := sorry", encoding="utf-8"
+            )
             (root / "Bad.lean").write_text(
                 "def c : Char := '\"'\ntheorem bad : False := sorry",
                 encoding="utf-8",

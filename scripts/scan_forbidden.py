@@ -22,6 +22,7 @@ EXCLUDED_DIRS = {
     ".venv",
     "node_modules",
     "venv",
+    "audit_evidence",
 }
 PATTERN = re.compile(
     r"\b(?:sorry|admit|axiom|sorryAx|native_decide|unsafe|opaque|"

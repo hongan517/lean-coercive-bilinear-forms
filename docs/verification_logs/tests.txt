@@ -23,22 +23,37 @@ test_masks_char_literals (test_scan_forbidden.ForbiddenMatchTests.test_masks_cha
 test_masks_nested_block_comments (test_scan_forbidden.ForbiddenMatchTests.test_masks_nested_block_comments) ... ok
 test_masks_string_literals (test_scan_forbidden.ForbiddenMatchTests.test_masks_string_literals) ... ok
 test_main_detects_bypass_and_excludes_dependency_tree (test_scan_forbidden.ScannerIntegrationTests.test_main_detects_bypass_and_excludes_dependency_tree) ... ok
-test_audit_declaration_count_is_pinned (test_verify.AxiomAuditTests.test_audit_declaration_count_is_pinned) ... ok
-test_empty_axiom_set_is_rejected (test_verify.AxiomAuditTests.test_empty_axiom_set_is_rejected) ... ok
-test_expected_axiom_set_is_accepted (test_verify.AxiomAuditTests.test_expected_axiom_set_is_accepted) ... ok
+test_all_allowed_axioms_are_accepted (test_verify.AxiomAuditTests.test_all_allowed_axioms_are_accepted) ... ok
+test_audit_count_is_not_pinned (test_verify.AxiomAuditTests.test_audit_count_is_not_pinned) ... ok
+test_axiom_outside_allowlist_is_rejected (test_verify.AxiomAuditTests.test_axiom_outside_allowlist_is_rejected) ... ok
+test_empty_axiom_set_is_accepted (test_verify.AxiomAuditTests.test_empty_axiom_set_is_accepted) ... ok
+test_malformed_axiom_lists_are_rejected (test_verify.AxiomAuditTests.test_malformed_axiom_lists_are_rejected) ... ok
+test_partial_allowed_axiom_set_is_accepted (test_verify.AxiomAuditTests.test_partial_allowed_axiom_set_is_accepted) ... ok
 test_primed_declaration_name_is_parsed (test_verify.AxiomAuditTests.test_primed_declaration_name_is_parsed) ... ok
 test_unexpected_audit_output_is_rejected (test_verify.AxiomAuditTests.test_unexpected_audit_output_is_rejected) ... ok
-test_unexpected_nonempty_axiom_set_is_rejected (test_verify.AxiomAuditTests.test_unexpected_nonempty_axiom_set_is_rejected) ... ok
 test_build_runs_project_targets_one_at_a_time (test_verify.BuildGateTests.test_build_runs_project_targets_one_at_a_time) ... ok
 test_build_stops_after_failed_target (test_verify.BuildGateTests.test_build_stops_after_failed_target) ... ok
 test_ci_runs_full_verification_driver (test_verify.CIConfigTests.test_ci_runs_full_verification_driver) ... ok
 test_count_gate_accepts_expected_counts (test_verify.CountGateTests.test_count_gate_accepts_expected_counts) ... ok
 test_count_gate_rejects_missing_lean_file (test_verify.CountGateTests.test_count_gate_rejects_missing_lean_file) ... ok
 test_count_gate_rejects_missing_regression_test (test_verify.CountGateTests.test_count_gate_rejects_missing_regression_test) ... ok
+test_audit_exclusion_reasons_are_required (test_verify.TheoremCoverageTests.test_audit_exclusion_reasons_are_required) ... ok
+test_coverage_output_parser_accepts_consistent_output (test_verify.TheoremCoverageTests.test_coverage_output_parser_accepts_consistent_output) ... ok
+test_coverage_output_parser_rejects_duplicate_summary (test_verify.TheoremCoverageTests.test_coverage_output_parser_rejects_duplicate_summary) ... ok
+test_coverage_output_parser_rejects_unexpected_output (test_verify.TheoremCoverageTests.test_coverage_output_parser_rejects_unexpected_output) ... ok
+test_coverage_program_imports_every_formal_module (test_verify.TheoremCoverageTests.test_coverage_program_imports_every_formal_module) ... ok
+test_deleted_audited_theorem_with_stale_audit_entry_fails (test_verify.TheoremCoverageTests.test_deleted_audited_theorem_with_stale_audit_entry_fails) ... ok
+test_excluded_theorem_must_not_also_be_audited (test_verify.TheoremCoverageTests.test_excluded_theorem_must_not_also_be_audited) ... ok
+test_formal_source_modules_exclude_audit_tooling (test_verify.TheoremCoverageTests.test_formal_source_modules_exclude_audit_tooling) ... ok
+test_lean_sources_excludes_audit_evidence (test_verify.TheoremCoverageTests.test_lean_sources_excludes_audit_evidence) ... ok
+test_new_public_theorem_passes_after_audit_entry_is_added (test_verify.TheoremCoverageTests.test_new_public_theorem_passes_after_audit_entry_is_added) ... ok
+test_new_unaudited_public_theorem_fails (test_verify.TheoremCoverageTests.test_new_unaudited_public_theorem_fails) ... ok
+test_normal_project_passes_with_explicit_exclusion (test_verify.TheoremCoverageTests.test_normal_project_passes_with_explicit_exclusion) ... ok
+test_stale_exclusion_fails (test_verify.TheoremCoverageTests.test_stale_exclusion_fails) ... ok
 test_warning_gate_accepts_clean_log (test_verify.WarningGateTests.test_warning_gate_accepts_clean_log) ... ok
 test_warning_gate_rejects_sorry_warning (test_verify.WarningGateTests.test_warning_gate_rejects_sorry_warning) ... ok
 
 ----------------------------------------------------------------------
-Ran 39 tests in 0.058s
+Ran 54 tests in 0.050s
 
 OK

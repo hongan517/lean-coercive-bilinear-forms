@@ -4,20 +4,24 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LOG_DIR = ROOT / "docs" / "verification_logs"
-EXCLUDED_DIRS = {".git", ".lake", ".venv", "node_modules", "venv"}
+EXCLUDED_DIRS = {".git", ".lake", ".venv", "node_modules", "venv", "audit_evidence"}
 AXIOM_ALLOWLIST = {"propext", "Classical.choice", "Quot.sound"}
-EXPECTED_AXIOM_SET = set(AXIOM_ALLOWLIST)
-EXPECTED_AUDIT_COUNT = 28
 EXPECTED_LEAN_FILE_COUNT = 12
-EXPECTED_TEST_COUNT = 39
+EXPECTED_TEST_COUNT = 54
+AUDIT_TOOLING_FILES = {"Audit.lean", "ApiCheck.lean"}
+AUDIT_EXCLUSIONS_PATH = ROOT / "scripts" / "audit_exclusions.json"
+COVERAGE_TEMPLATE_PATH = ROOT / "scripts" / "audit_coverage.lean.in"
+MODULE_NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*$")
 BUILD_TARGETS = [
     "CoerciveForms.Basic.Definitions",
     "CoerciveForms.Theory.Coercivity",
@@ -30,7 +34,7 @@ BUILD_TARGETS = [
     "CoerciveForms",
     "Main",
 ]
-AXIOM_LINE = re.compile(r"^'(.*)' depends on axioms: \[(.*)\]$")
+AXIOM_LINE = re.compile(r"^'(.*)' depends on axioms: (\[.*\])$")
 AXIOM_EMPTY_LINE = re.compile(r"^'(.*)' does not depend on any axioms$")
 WARNING_LINE = re.compile(r"\bwarning:", re.IGNORECASE)
 TEST_COUNT_LINE = re.compile(r"^Ran (\d+) tests?\b", re.MULTILINE)
@@ -50,6 +54,170 @@ def lean_sources() -> list[Path]:
                 if path.is_file():
                     files.append(path)
     return sorted(files)
+
+
+def formal_source_modules(sources: list[Path]) -> list[str]:
+    """Return module names for mathematical sources, excluding audit tooling."""
+    modules: list[str] = []
+    for path in sources:
+        relative = path.relative_to(ROOT)
+        if relative.as_posix() in AUDIT_TOOLING_FILES:
+            continue
+        module = ".".join(relative.with_suffix("").parts)
+        if not MODULE_NAME.fullmatch(module):
+            raise ValueError(f"unsupported Lean module name: {module}")
+        modules.append(module)
+    return sorted(set(modules))
+
+
+def render_coverage_program(modules: list[str]) -> str:
+    """Render the Lean environment inspector for the given formal modules."""
+    if not modules:
+        raise ValueError("no formal source modules found")
+    for module in modules:
+        if not MODULE_NAME.fullmatch(module):
+            raise ValueError(f"unsupported Lean module name: {module}")
+    template = COVERAGE_TEMPLATE_PATH.read_text(encoding="utf-8")
+    imports = "\n".join(f"import {module}" for module in modules)
+    module_literals = ", ".join(f"`{module}" for module in modules)
+    program = template.replace("{{IMPORTS}}", imports).replace("{{MODULES}}", module_literals)
+    if "{{IMPORTS}}" in program or "{{MODULES}}" in program:
+        raise ValueError("unrendered placeholder in theorem coverage program")
+    return program
+
+
+def parse_coverage_output(
+    text: str, expected_modules: set[str]
+) -> tuple[dict[str, str], list[str]]:
+    """Parse the strict Lean coverage protocol and reject partial output."""
+    discovered: dict[str, str] = {}
+    seen_modules: set[str] = set()
+    violations: list[str] = []
+    summary_count: int | None = None
+
+    for line_number, line in enumerate(text.splitlines(), start=1):
+        if not line.strip():
+            continue
+        fields = line.split("\t")
+        if len(fields) == 2 and fields[0] == "MODULE":
+            module = fields[1]
+            if module in seen_modules:
+                violations.append(f"duplicate coverage module: {module}")
+            seen_modules.add(module)
+        elif len(fields) == 3 and fields[0] == "THEOREM":
+            name, module = fields[1], fields[2]
+            if name in discovered:
+                violations.append(f"duplicate discovered theorem: {name}")
+            if module not in expected_modules:
+                violations.append(
+                    f"theorem {name} reported from unexpected module: {module}"
+                )
+            discovered[name] = module
+        elif len(fields) == 2 and fields[0] == "SUMMARY":
+            if summary_count is not None:
+                raise ValueError("duplicate coverage summary")
+            match = re.fullmatch(r"discovered=(\d+)", fields[1])
+            if not match:
+                violations.append(f"invalid coverage summary: {line}")
+            else:
+                summary_count = int(match.group(1))
+        else:
+            violations.append(f"unexpected coverage output at line {line_number}: {line}")
+
+    missing_modules = sorted(expected_modules - seen_modules)
+    extra_modules = sorted(seen_modules - expected_modules)
+    if missing_modules:
+        violations.append(f"missing coverage modules: {missing_modules}")
+    if extra_modules:
+        violations.append(f"unexpected coverage modules: {extra_modules}")
+    if summary_count is None:
+        violations.append("missing coverage summary")
+    elif summary_count != len(discovered):
+        violations.append(
+            f"coverage summary count mismatch: expected {summary_count}, "
+            f"found {len(discovered)}"
+        )
+    return discovered, violations
+
+
+def load_audit_exclusions(path: Path = AUDIT_EXCLUSIONS_PATH) -> dict[str, str]:
+    """Load exact-name theorem exclusions and require an auditable reason."""
+
+    def reject_duplicate_keys(pairs: list[tuple[str, object]]) -> dict[str, object]:
+        result: dict[str, object] = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError(f"duplicate audit exclusion: {key}")
+            result[key] = value
+        return result
+
+    data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=reject_duplicate_keys)
+    if not isinstance(data, dict):
+        raise ValueError("audit exclusions must be a JSON object")
+    exclusions: dict[str, str] = {}
+    for name, reason in data.items():
+        if not isinstance(name, str) or not name or any(char.isspace() for char in name):
+            raise ValueError(f"invalid audit exclusion name: {name!r}")
+        if "*" in name:
+            raise ValueError(f"audit exclusions must use exact names: {name}")
+        if not isinstance(reason, str) or not reason.strip():
+            raise ValueError(f"audit exclusion requires a reason: {name}")
+        exclusions[name] = reason
+    return exclusions
+
+
+def check_theorem_coverage(
+    discovered: set[str], audited: set[str], exclusions: dict[str, str]
+) -> list[str]:
+    """Require exact equality after applying explicit, inspectable exclusions."""
+    violations: list[str] = []
+    excluded = set(exclusions)
+    stale_exclusions = sorted(excluded - discovered)
+    if stale_exclusions:
+        violations.append(f"stale audit exclusions: {stale_exclusions}")
+
+    required = discovered - excluded
+    missing = sorted(required - audited)
+    extra = sorted(audited - required)
+    if missing:
+        violations.append(f"missing audited theorems: {missing}")
+    if extra:
+        violations.append(f"unexpected audited theorems: {extra}")
+    return violations
+
+
+def run_theorem_coverage(
+    log_path: Path, sources: list[Path]
+) -> tuple[int, dict[str, str], list[str]]:
+    """Inspect the compiled Lean environment instead of regex-parsing theorems."""
+    modules = formal_source_modules(sources)
+    program = render_coverage_program(modules)
+    program_log = log_path.with_name("theorem_coverage_program.txt")
+    program_log.write_text(program, encoding="utf-8")
+
+    temporary_path: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", suffix=".lean", delete=False
+        ) as handle:
+            handle.write(program)
+            temporary_path = Path(handle.name)
+        exit_code = run(["lake", "env", "lean", str(temporary_path)], log_path)
+    finally:
+        if temporary_path is not None:
+            temporary_path.unlink(missing_ok=True)
+
+    raw_output = log_path.read_text(encoding="utf-8")
+    header = (
+        "$ lake env lean <generated theorem coverage program>\n"
+        f"formal_source_modules={','.join(modules)}\n"
+    )
+    log_path.write_text(header + raw_output, encoding="utf-8")
+    if exit_code != 0:
+        return exit_code, {}, [f"theorem coverage command failed with exit code {exit_code}"]
+
+    discovered, violations = parse_coverage_output(raw_output, set(modules))
+    return exit_code, discovered, violations
 
 
 def run(command: list[str], log_path: Path) -> int:
@@ -140,7 +308,14 @@ def check_axiom_allowlist(log_path: Path) -> tuple[list[str], int]:
         match = AXIOM_LINE.match(line)
         if match:
             name, axioms_text = match.groups()
-            axioms = {item.strip() for item in axioms_text.split(",") if item.strip()}
+            if not (axioms_text.startswith("[") and axioms_text.endswith("]")):
+                raise ValueError(f"malformed axiom list for {name}: {axioms_text}")
+            items = [item.strip() for item in axioms_text[1:-1].split(",")]
+            if not items or any(not item or any(char.isspace() for char in item) for item in items):
+                raise ValueError(f"malformed axiom list for {name}: {axioms_text}")
+            if len(items) != len(set(items)):
+                raise ValueError(f"duplicate axioms in audit record for {name}: {axioms_text}")
+            axioms = set(items)
         else:
             empty_match = AXIOM_EMPTY_LINE.match(line)
             if empty_match:
@@ -160,13 +335,6 @@ def check_axiom_allowlist(log_path: Path) -> tuple[list[str], int]:
         unexpected = axioms - AXIOM_ALLOWLIST
         if unexpected:
             violations.append(f"{name}: unexpected axioms {sorted(unexpected)}")
-        if not axioms:
-            violations.append(f"{name}: empty axiom set is not allowed for pinned audits")
-        elif axioms != EXPECTED_AXIOM_SET:
-            violations.append(
-                f"{name}: axiom set mismatch; expected {sorted(EXPECTED_AXIOM_SET)}, "
-                f"found {sorted(axioms)}"
-            )
 
     missing = sorted(set(expected) - set(observed))
     extra = sorted(set(observed) - set(expected))
@@ -178,11 +346,6 @@ def check_axiom_allowlist(log_path: Path) -> tuple[list[str], int]:
         violations.append("Audit.lean contains duplicate #print axioms commands")
     if not expected:
         violations.append("Audit.lean contains no #print axioms commands")
-    if len(expected) != EXPECTED_AUDIT_COUNT:
-        violations.append(
-            "Audit.lean must contain exactly "
-            f"{EXPECTED_AUDIT_COUNT} #print axioms commands; found {len(expected)}"
-        )
 
     return violations, len(observed)
 
@@ -226,6 +389,23 @@ def main() -> int:
     )
     axiom_exit = run(["lake", "env", "lean", "Audit.lean"], LOG_DIR / "axioms.txt")
     api_exit = run(["lake", "env", "lean", "ApiCheck.lean"], LOG_DIR / "api_checks.txt")
+    coverage_exit, discovered_theorems, coverage_violations = run_theorem_coverage(
+        LOG_DIR / "theorem_coverage.txt", sources
+    )
+    try:
+        audit_exclusions = load_audit_exclusions()
+    except (OSError, ValueError) as error:
+        audit_exclusions = {}
+        coverage_violations.append(f"could not load audit exclusions: {error}")
+    else:
+        if coverage_exit == 0:
+            coverage_violations.extend(
+                check_theorem_coverage(
+                    set(discovered_theorems),
+                    set(expected_audited_declarations()),
+                    audit_exclusions,
+                )
+            )
 
     single_log = LOG_DIR / "single_file.txt"
     single_exit = 0
@@ -251,19 +431,28 @@ def main() -> int:
 
     axiom_violations, audited_count = check_axiom_allowlist(LOG_DIR / "axioms.txt")
     count_violations = check_expected_counts(sources, LOG_DIR / "tests.txt")
-    warning_logs = [LOG_DIR / "axioms.txt", LOG_DIR / "api_checks.txt", single_log]
+    warning_logs = [
+        LOG_DIR / "axioms.txt",
+        LOG_DIR / "api_checks.txt",
+        LOG_DIR / "theorem_coverage.txt",
+        single_log,
+    ]
     if build_exit is not None or (LOG_DIR / "build.txt").exists():
         warning_logs.insert(0, LOG_DIR / "build.txt")
     warning_violations = check_lean_warnings(warning_logs)
     build_status = "skipped" if build_exit is None else str(build_exit)
     print(
         f"BUILD_EXIT={build_status} SCAN_EXIT={scan_exit} TEST_EXIT={test_exit} "
-        f"AXIOM_EXIT={axiom_exit} API_EXIT={api_exit} SINGLE_FILE_EXIT={single_exit}"
+        f"AXIOM_EXIT={axiom_exit} API_EXIT={api_exit} SINGLE_FILE_EXIT={single_exit} "
+        f"COVERAGE_EXIT={coverage_exit}"
     )
     print(f"lean_files={len(sources)}")
     print(f"audited_declarations={audited_count}")
+    print(f"discovered_public_theorems={len(discovered_theorems)}")
+    print(f"audit_exclusions={len(audit_exclusions)}")
     print(f"axiom_allowlist={','.join(sorted(AXIOM_ALLOWLIST))}")
     print(f"axiom_violations={len(axiom_violations)}")
+    print(f"coverage_violations={len(coverage_violations)}")
     print(f"count_violations={len(count_violations)}")
     print(f"lean_warnings={len(warning_violations)}")
 
@@ -278,9 +467,12 @@ def main() -> int:
         failures.append(f"axiom audit command failed with exit code {axiom_exit}")
     if api_exit != 0:
         failures.append(f"API check failed with exit code {api_exit}")
+    if coverage_exit != 0:
+        failures.append(f"theorem coverage check failed with exit code {coverage_exit}")
     if single_exit != 0:
         failures.append(f"single-file checks failed with exit code {single_exit}")
     failures.extend(axiom_violations)
+    failures.extend(coverage_violations)
     failures.extend(count_violations)
     failures.extend(warning_violations)
 

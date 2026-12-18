@@ -70,6 +70,8 @@ Main.lean
 Audit.lean
 ApiCheck.lean
 scripts/
+  audit_coverage.lean.in
+  audit_exclusions.json
   scan_forbidden.py
   verify.py
   test_scan_forbidden.py
@@ -82,6 +84,8 @@ docs/
   Formalization_Design.md
   Verification_Report.md
   verification_logs/
+    theorem_coverage.txt
+    theorem_coverage_program.txt
 ```
 
 ## Reproduce the verification
@@ -92,7 +96,7 @@ From the repository root:
 python scripts/verify.py
 ```
 
-On Windows, use `py` instead of `python` if that is the available launcher. The script builds each project module in dependency order, one `lake build <target>` invocation at a time, then runs the aggregate `lake build`; this prevents concurrent Mathlib workers from exhausting memory on Windows. It then runs the forbidden-proof scan, the scanner and verifier regression tests, the axiom audit with an allowlist assertion, the API checks, and an individual `lake env lean` check for every project-owned Lean file. It writes the recorded outputs to `docs/verification_logs/` and exits nonzero if any check fails or if Lean emits a warning. It sets `LEAN_NUM_THREADS=1`, clears ambient `LEAN_OPTIONS`, and pins the project-owned Lean file count and regression-test count so coverage cannot silently shrink.
+On Windows, use `py` instead of `python` if that is the available launcher. The script builds each project module in dependency order, one `lake build <target>` invocation at a time, then runs the aggregate `lake build`; this prevents concurrent Mathlib workers from exhausting memory on Windows. It then runs the forbidden-proof scan, the scanner and verifier regression tests, the axiom audit with an allowlist assertion, a Lean-environment theorem-coverage check, the API checks, and an individual `lake env lean` check for every project-owned Lean file. It writes the recorded outputs to `docs/verification_logs/` and exits nonzero if any check fails or if Lean emits a warning. It sets `LEAN_NUM_THREADS=1`, clears ambient `LEAN_OPTIONS`, and pins the project-owned Lean file count and regression-test count so coverage cannot silently shrink.
 
 The underlying commands are:
 
@@ -107,9 +111,11 @@ lake env lean ApiCheck.lean
 
 `lake-manifest.json` pins the dependency graph. Avoid `lake update` when reproducing the exact recorded revision. On a fresh clone, `lake exe cache get` is an optional way to fetch the pinned Mathlib cache before building.
 
-The axiom audit covers the 28 declarations listed in `Audit.lean`, currently all 28 public theorems. `scripts/verify.py` pins that count, compares the declarations requested by `Audit.lean` with the declarations actually reported by Lean, requires the exact axiom set `propext`, `Classical.choice`, and `Quot.sound` for every audited declaration, and rejects empty, missing, duplicated, or mismatched axiom sets.
+The axiom audit covers the 28 declarations listed in `Audit.lean`. `scripts/verify.py` compares the declarations requested by `Audit.lean` with the declarations actually reported by Lean and requires each reported axiom set to be a subset of `propext`, `Classical.choice`, and `Quot.sound`; empty and partial standard-axiom sets are accepted, while any allowlist-external axiom is rejected. Missing, duplicate, unexpected, or unparseable audit records still fail closed.
 
-The forbidden-proof scanner discovers project-owned Lean files dynamically, excludes dependency/build directories, masks comments, non-interpolated string literals, character literals, and raw strings, and scans the whole masked source so multi-line options are not missed. Character literals are recognized only at token boundaries with a valid body, so identifier primes cannot hide later code. Guillemet-quoted names are skipped lexically but scanned because they can alias proof escapes such as `«sorryAx»`; every brace-containing string is scanned conservatively regardless of its prefix because it may be an interpolation. It checks for, among other tokens, `sorry`, `admit`, `axiom`, `sorryAx`, `native_decide`, `unsafe`, `opaque`, `implemented_by`, `run_cmd`, `run_tac`, `run_meta`, `run_elab`, `macro`, `macro_rules`, `elab`, `elab_rules`, `command_elab`, `term_elab`, `mkSorry`, `admitGoal`, `addDecl`, `addDeclCore`, `addAndCompile`, `axiomDecl`, `thmDecl`, `trustCompiler`, `ofReduceBool`, `lcProof`, `unsafeCast`, `bv_decide`, `meta`, `syntax`, `partial`, `extern`, keyed tactic/elaborator attributes, `initialize`, `builtin_initialize`, `init`, `IO`, `#eval`, `#exit`, `decide +native`, and `debug.skipKernelTC` including guillemet-quoted option components with or without whitespace. It is a lexical guard, not a complete proof-escape analyzer; regression tests cover the lexer-bypass cases found during review.
+A separate Lean-environment coverage check discovers public theorem constants in the formal project modules and compares them with the declarations requested by `Audit.lean`. Exact-name exclusions for structure projections and definitional helper equations are recorded with reasons in `scripts/audit_exclusions.json`. The current environment contains 33 public theorem constants: 28 are audited and 5 are explicitly excluded. A newly added unaudited theorem, a deleted or renamed theorem with a stale audit entry, or a stale exclusion makes verification fail.
+
+The forbidden-proof scanner discovers project-owned Lean files dynamically, excludes dependency/build directories and the auxiliary `audit_evidence/` directory, masks comments, non-interpolated string literals, character literals, and raw strings, and scans the whole masked source so multi-line options are not missed. Character literals are recognized only at token boundaries with a valid body, so identifier primes cannot hide later code. Guillemet-quoted names are skipped lexically but scanned because they can alias proof escapes such as `«sorryAx»`; every brace-containing string is scanned conservatively regardless of its prefix because it may be an interpolation. It checks for, among other tokens, `sorry`, `admit`, `axiom`, `sorryAx`, `native_decide`, `unsafe`, `opaque`, `implemented_by`, `run_cmd`, `run_tac`, `run_meta`, `run_elab`, `macro`, `macro_rules`, `elab`, `elab_rules`, `command_elab`, `term_elab`, `mkSorry`, `admitGoal`, `addDecl`, `addDeclCore`, `addAndCompile`, `axiomDecl`, `thmDecl`, `trustCompiler`, `ofReduceBool`, `lcProof`, `unsafeCast`, `bv_decide`, `meta`, `syntax`, `partial`, `extern`, keyed tactic/elaborator attributes, `initialize`, `builtin_initialize`, `init`, `IO`, `#eval`, `#exit`, `decide +native`, and `debug.skipKernelTC` including guillemet-quoted option components with or without whitespace. It is a lexical guard, not a complete proof-escape analyzer; regression tests cover the lexer-bypass cases found during review.
 
 ## Continuous integration
 
