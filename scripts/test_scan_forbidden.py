@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 hongan517
+# SPDX-License-Identifier: MIT
+
 """Regression tests for the Lean forbidden-token scanner."""
 
 from __future__ import annotations

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 hongan517
+# SPDX-License-Identifier: MIT
+
 """Run the complete reproducible verification suite for this Lean project."""
 
 from __future__ import annotations

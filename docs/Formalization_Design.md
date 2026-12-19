@@ -88,7 +88,7 @@ The independent review checks the following items against the mathematical speci
 - `scripts/test_scan_forbidden.py` and `scripts/test_verify.py` provide 54 regression tests covering lexer bypasses, dynamic discovery with `audit_evidence/` exclusion, axiom-subset semantics, unexpected audit output, primed declaration names, Lean-environment coverage rendering/parsing, explicit exclusions, missing/stale theorem audits, source/test count gates, serialized build sequencing, early build failure, CI driver configuration, and the Lean-warning gate.
 - `.github/workflows/ci.yml` uses `leanprover/lean-action@v1.7.1` with `auto-config: false`, `build: false`, and `use-mathlib-cache: true` for toolchain/cache setup, then runs `python3 scripts/verify.py` so the build and all gates use fresh CI output.
 - `mk_all-check` is disabled. `lake exe mk_all --check` fails with `no such file or directory: Main` because the `Main` library has no `Main/` directory, while `lake exe mk_all --lib CoerciveForms --check` reports `CoerciveForms.lean` as out of date because its imports are not sorted. Enabling the check would fail for structural reasons unrelated to proof correctness.
-- The eight modules under `CoerciveForms/` carry module docstrings and project headers. The header linter's expected license line is set to `No license has been selected.` so that the private repository does not silently acquire a license choice.
+- The eight modules under `CoerciveForms/` carry module docstrings and project headers. All project-owned Lean sources and Python scripts carry MIT license headers, and the header linter's expected license line is set to `SPDX-License-Identifier: MIT`.
 
 ## 8. Status
 

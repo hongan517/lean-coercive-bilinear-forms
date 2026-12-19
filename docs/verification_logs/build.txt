@@ -1,32 +1,32 @@
 $ lake build CoerciveForms.Basic.Definitions
-✔ [1849/1849] Built CoerciveForms.Basic.Definitions (7.3s)
+✔ [1849/1849] Built CoerciveForms.Basic.Definitions (85s)
 Build completed successfully (1849 jobs).
 $ lake build CoerciveForms.Theory.Coercivity
-✔ [1854/1854] Built CoerciveForms.Theory.Coercivity (7.6s)
+✔ [1854/1854] Built CoerciveForms.Theory.Coercivity (8.9s)
 Build completed successfully (1854 jobs).
 $ lake build CoerciveForms.Theory.Injectivity
-✔ [1855/1855] Built CoerciveForms.Theory.Injectivity (7.4s)
+✔ [1855/1855] Built CoerciveForms.Theory.Injectivity (8.7s)
 Build completed successfully (1855 jobs).
 $ lake build CoerciveForms.Theory.Uniqueness
-✔ [1856/1856] Built CoerciveForms.Theory.Uniqueness (7.5s)
+✔ [1856/1856] Built CoerciveForms.Theory.Uniqueness (8.3s)
 Build completed successfully (1856 jobs).
 $ lake build CoerciveForms.Theory.Stability
-✔ [1857/1857] Built CoerciveForms.Theory.Stability (7.6s)
+✔ [1857/1857] Built CoerciveForms.Theory.Stability (9.0s)
 Build completed successfully (1857 jobs).
 $ lake build CoerciveForms.Examples.ScalarExample
-✔ [1858/1858] Built CoerciveForms.Examples.ScalarExample (7.5s)
+✔ [1858/1858] Built CoerciveForms.Examples.ScalarExample (8.5s)
 Build completed successfully (1858 jobs).
 $ lake build CoerciveForms.Examples.Counterexample
-✔ [1850/1850] Built CoerciveForms.Examples.Counterexample (7.6s)
+✔ [1850/1850] Built CoerciveForms.Examples.Counterexample (8.6s)
 Build completed successfully (1850 jobs).
 $ lake build CoerciveForms.Examples.NonSymmetricExample
-✔ [1857/1857] Built CoerciveForms.Examples.NonSymmetricExample (8.4s)
+✔ [1857/1857] Built CoerciveForms.Examples.NonSymmetricExample (10s)
 Build completed successfully (1857 jobs).
 $ lake build CoerciveForms
-✔ [1862/1863] Built CoerciveForms (7.0s)
+✔ [1862/1863] Built CoerciveForms (7.9s)
 Build completed successfully (1863 jobs).
 $ lake build Main
-✔ [1863/1864] Built Main (7.0s)
+✔ [1863/1864] Built Main (7.9s)
 Build completed successfully (1864 jobs).
 $ lake build
 Build completed successfully (1864 jobs).

@@ -54,6 +54,6 @@ test_warning_gate_accepts_clean_log (test_verify.WarningGateTests.test_warning_g
 test_warning_gate_rejects_sorry_warning (test_verify.WarningGateTests.test_warning_gate_rejects_sorry_warning) ... ok
 
 ----------------------------------------------------------------------
-Ran 54 tests in 0.050s
+Ran 54 tests in 0.113s
 
 OK

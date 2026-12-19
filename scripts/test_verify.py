@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 hongan517
+# SPDX-License-Identifier: MIT
+
 """Regression tests for the verification driver's fail-closed gates."""
 
 from __future__ import annotations

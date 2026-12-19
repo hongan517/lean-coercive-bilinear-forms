@@ -1,6 +1,6 @@
 /-
 Copyright (c) 2026 hongan517. All rights reserved.
-No license has been selected.
+SPDX-License-Identifier: MIT
 Authors: hongan517
 -/
 

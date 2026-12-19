@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 hongan517
+# SPDX-License-Identifier: MIT
+
 """Scan project-owned Lean sources for forbidden proof escapes.
 
 The scanner is a lexical guard, not a complete proof-escape analyzer. It masks

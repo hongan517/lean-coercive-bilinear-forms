@@ -69,6 +69,7 @@ CoerciveForms.lean
 Main.lean
 Audit.lean
 ApiCheck.lean
+LICENSE
 scripts/
   audit_coverage.lean.in
   audit_exclusions.json
@@ -122,6 +123,10 @@ The forbidden-proof scanner discovers project-owned Lean files dynamically, excl
 `.github/workflows/ci.yml` runs on pushes to `main`, pull requests targeting `main`, and manual dispatches. It uses `leanprover/lean-action@v1.7.1` with `auto-config: false`, `build: false`, and `use-mathlib-cache: true` to install the pinned toolchain and fetch Mathlib, then runs `python3 scripts/verify.py` so the same driver performs the build and every gate against fresh CI output. The `mk_all-check` option is intentionally disabled because the current `Main` library naming and aggregate import order are not compatible with `mk_all`.
 
 The recorded outputs are in `docs/verification_logs/`. See `docs/Verification_Report.md` for the exact results and scope of the checks.
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
 
 ## Scope and future work
 
